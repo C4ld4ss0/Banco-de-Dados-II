@@ -1,3 +1,5 @@
+Link: https://www.kaggle.com/datasets/fardinahm3d/steam-games-metadata-185k-records-from-steam-api
+
 Base: steam_game.csv
     Colunas Descartadas:
             developers, publishers, recommendations, support_info, content_descriptors, controller_support, achievements, name, type, appid
