@@ -1,0 +1,42 @@
+Base: steam_game.csv
+    Colunas Descartadas:
+            developers, publishers, recommendations, support_info, content_descriptors, controller_support, achievements, name, type, appid
+        Colunas com textos grandes desnecessários:
+            detailed_description, about_the_game, short_description, supported_languages, reviews;
+        Colunas com requisitos de Hardware:
+            pc_requirements, mac_requirements, linux_requirements
+
+    Tratamento dos dados:
+        steam_appid -> Chave para relacionar as tabelas, número único do jogo
+        Release_date:
+            release_year -> pega o ano do lançamento
+            release_month -> pega o mês do lançamento caso não esteja escrito (MM)
+            release_month_name -> pega o nome do mês
+        is_free -> Conversão para "Gratuito" e "Pago"
+        Ratings + Required_age -> Extração da faixa etária do DEJUS padronização em Livre, 10+, 12+, 14+, 16+, 18+ e "sem classificação"
+        price_Overview -> Extração das colunas "price_currency, price_initial, price_final" convertendo os que estão em centavos multiplicando por 100
+        Metacritc -> Nota de 0 a 100
+    
+Visualizações
+    1 - Total de jogos lançados, % Gratuitos, Preço médio (USD) e Nota média Metacritic. Formato de KPIs
+    2 - Evolução de lançamentos por Ano (Gratuitos vs. Pagos). Formato de gráfico em Linha  
+    3 - Sazonalidade de lançamentos por Mês (Jan–Dez). Formato de gráfico em colunas
+    4 - Top 10 Gêneros e Categorias (quantidade de jogos / nota média Metacritic). Formato de gráfico em barras horizontais
+    5 - Ratings / Faixa Etária por Gênero. Formato de matriz
+    6 - Preço Médio × Nota Média Metacritic por Gênero. Formato de gráfico de dispersão
+    7 - Compatibilidade por Plataforma (Windows, Mac, Linux). Barras agrupadas
+
+Filtros
+    1 - Classificação Indicativa (Dropdown) — Livre, 10+, 12+, 14+, 16+, 18+, Sem classificação
+    2 - Plataforma (Lista com caixas de seleção) — Windows, Mac, Linux
+    3 - Modelo de Preço (Botões horizontais) — Gratuito, Pago
+
+Arquivos:
+    jogos.csv (tabela fato)
+    jogos_generos.csv (gêneros padronizados pelo id, unificando idiomas)
+    jogos_categorias.csv (categorias padronizadas pelo id)
+    jogos_ratings.csv (classificações por órgão para cruzar ratings × gêneros)
+    jogos_plataformas.csv (Windows, Mac, Linux em formato longo para filtro único)
+
+
+
